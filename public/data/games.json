@@ -1,0 +1,70 @@
+{
+  "games": [
+    {
+      "id": "1",
+      "title": "Super Mario World 2",
+      "platform": "SNES",
+      "genre": "Platformer",
+      "releaseYear": 1995,
+      "coverId": "mario-box",
+      "romUrl": "https://example.com/smw2.chd",
+      "romSize": "2.3 MB",
+      "format": "chd"
+    },
+    {
+      "id": "2",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "platform": "N64",
+      "genre": "Adventure",
+      "releaseYear": 1998,
+      "coverId": "zelda-box",
+      "romUrl": "https://example.com/oot.z64",
+      "romSize": "32.0 MB",
+      "format": "zip"
+    },
+    {
+      "id": "3",
+      "title": "Metroid Dread (Mock)",
+      "platform": "Switch",
+      "genre": "Metroidvania",
+      "releaseYear": 2021,
+      "coverId": "metroid-box",
+      "romUrl": "https://example.com/metroid.iso",
+      "romSize": "4.1 GB",
+      "format": "iso"
+    },
+    {
+      "id": "4",
+      "title": "Pokémon Crystal",
+      "platform": "GBC",
+      "genre": "RPG",
+      "releaseYear": 2000,
+      "coverId": "pokemon-box",
+      "romUrl": "https://example.com/crystal.gbc",
+      "romSize": "1.0 MB",
+      "format": "zip"
+    },
+    {
+      "id": "5",
+      "title": "Final Fantasy VII",
+      "platform": "PS1",
+      "genre": "RPG",
+      "releaseYear": 1997,
+      "coverId": "ff-box",
+      "romUrl": "https://example.com/ff7.chd",
+      "romSize": "1.4 GB",
+      "format": "chd"
+    },
+    {
+      "id": "6",
+      "title": "Sonic Adventure 2",
+      "platform": "Dreamcast",
+      "genre": "Platformer",
+      "releaseYear": 2001,
+      "coverId": "sonic-box",
+      "romUrl": "https://example.com/sonic.gdi",
+      "romSize": "1.1 GB",
+      "format": "chd"
+    }
+  ]
+}

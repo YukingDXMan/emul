@@ -1,19 +1,20 @@
 {
   "name": "RetroPad Hub",
   "short_name": "RetroPad",
-  "description": "iPad Optimized Retro Gaming Portal",
+  "description": "The ultimate iPad retro gaming portal.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1A161C",
-  "theme_color": "#AC86DB",
+  "background_color": "#1a1625",
+  "theme_color": "#aa99ff",
+  "orientation": "landscape",
   "icons": [
     {
-      "src": "https://picsum.photos/seed/retropad/192/192",
+      "src": "https://placehold.co/192x192/7c3aed/ffffff?text=Retro",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://picsum.photos/seed/retropad/512/512",
+      "src": "https://placehold.co/512x512/7c3aed/ffffff?text=RetroPad",
       "sizes": "512x512",
       "type": "image/png"
     }

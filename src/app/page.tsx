@@ -7,80 +7,12 @@ import { GameCard } from '@/components/GameCard';
 import { GameDetailModal } from '@/components/GameDetailModal';
 import { SettingsDrawer } from '@/components/SettingsDrawer';
 import { EmulatorOverlay } from '@/components/EmulatorOverlay';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useGames } from '@/hooks/useGames';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { LayoutGrid, Clock, Star, Trophy } from 'lucide-react';
-
-const MOCK_GAMES: Game[] = [
-  {
-    id: '1',
-    title: 'Super Mario World 2',
-    platform: 'SNES',
-    genre: 'Platformer',
-    releaseYear: 1995,
-    coverUrl: PlaceHolderImages.find(i => i.id === 'mario-box')?.imageUrl || '',
-    romUrl: 'https://example.com/smw2.chd',
-    romSize: '2.3 MB',
-    format: 'chd'
-  },
-  {
-    id: '2',
-    title: 'The Legend of Zelda: Ocarina of Time',
-    platform: 'N64',
-    genre: 'Adventure',
-    releaseYear: 1998,
-    coverUrl: PlaceHolderImages.find(i => i.id === 'zelda-box')?.imageUrl || '',
-    romUrl: 'https://example.com/oot.z64',
-    romSize: '32.0 MB',
-    format: 'zip'
-  },
-  {
-    id: '3',
-    title: 'Metroid Dread (Mock)',
-    platform: 'Switch',
-    genre: 'Metroidvania',
-    releaseYear: 2021,
-    coverUrl: PlaceHolderImages.find(i => i.id === 'metroid-box')?.imageUrl || '',
-    romUrl: 'https://example.com/metroid.iso',
-    romSize: '4.1 GB',
-    format: 'iso'
-  },
-  {
-    id: '4',
-    title: 'Pokémon Crystal',
-    platform: 'GBC',
-    genre: 'RPG',
-    releaseYear: 2000,
-    coverUrl: PlaceHolderImages.find(i => i.id === 'pokemon-box')?.imageUrl || '',
-    romUrl: 'https://example.com/crystal.gbc',
-    romSize: '1.0 MB',
-    format: 'zip'
-  },
-  {
-    id: '5',
-    title: 'Final Fantasy VII',
-    platform: 'PS1',
-    genre: 'RPG',
-    releaseYear: 1997,
-    coverUrl: PlaceHolderImages.find(i => i.id === 'ff-box')?.imageUrl || '',
-    romUrl: 'https://example.com/ff7.chd',
-    romSize: '1.4 GB',
-    format: 'chd'
-  },
-  {
-    id: '6',
-    title: 'Sonic Adventure 2',
-    platform: 'Dreamcast',
-    genre: 'Platformer',
-    releaseYear: 2001,
-    coverUrl: PlaceHolderImages.find(i => i.id === 'sonic-box')?.imageUrl || '',
-    romUrl: 'https://example.com/sonic.gdi',
-    romSize: '1.1 GB',
-    format: 'chd'
-  }
-];
+import { LayoutGrid, Clock, Star, Trophy, Loader2 } from 'lucide-react';
 
 export default function Home() {
+  const { games, isLoading } = useGames();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('all');
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -91,16 +23,16 @@ export default function Home() {
   ]);
 
   const filteredGames = useMemo(() => {
-    return MOCK_GAMES.filter(g => 
+    return games.filter(g => 
       g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       g.platform.toLowerCase().includes(searchQuery.toLowerCase())
     );
-  }, [searchQuery]);
+  }, [games, searchQuery]);
 
   const handleAddAccount = () => {
     const newAcc: OneDriveAccount = {
       id: Math.random().toString(),
-      email: `user${accounts.length}@outlook.com`,
+      email: `user${accounts.length}@outline.com`,
       displayName: `Backup Vault ${accounts.length + 1}`,
       status: 'connected'
     };
@@ -142,26 +74,33 @@ export default function Home() {
         </Tabs>
       </div>
 
-      <div className="game-grid-container">
-        {filteredGames.length === 0 ? (
-          <div className="col-span-full py-20 text-center flex flex-col items-center">
-            <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center mb-4 text-white/10">
-              <LayoutGrid className="w-10 h-10" />
+      {isLoading ? (
+        <div className="flex flex-col items-center justify-center py-40 gap-4">
+          <Loader2 className="w-10 h-10 text-primary animate-spin" />
+          <p className="text-white/40 font-medium">Syncing Library...</p>
+        </div>
+      ) : (
+        <div className="game-grid-container">
+          {filteredGames.length === 0 ? (
+            <div className="col-span-full py-20 text-center flex flex-col items-center">
+              <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center mb-4 text-white/10">
+                <LayoutGrid className="w-10 h-10" />
+              </div>
+              <h3 className="text-xl font-headline font-bold text-white">No ROMs Found</h3>
+              <p className="text-white/40 mt-1 max-w-xs">Try adjusting your search or connecting another OneDrive account.</p>
             </div>
-            <h3 className="text-xl font-headline font-bold text-white">No ROMs Found</h3>
-            <p className="text-white/40 mt-1 max-w-xs">Try adjusting your search or connecting another OneDrive account.</p>
-          </div>
-        ) : (
-          filteredGames.map((game) => (
-            <GameCard 
-              key={game.id} 
-              game={game} 
-              onLaunch={(g) => setPlayingGame(g)}
-              onInfo={(g) => setSelectedGame(g)}
-            />
-          ))
-        )}
-      </div>
+          ) : (
+            filteredGames.map((game) => (
+              <GameCard 
+                key={game.id} 
+                game={game} 
+                onLaunch={(g) => setPlayingGame(g)}
+                onInfo={(g) => setSelectedGame(g)}
+              />
+            ))
+          )}
+        </div>
+      )}
 
       <GameDetailModal 
         game={selectedGame}
@@ -186,7 +125,6 @@ export default function Home() {
         onClose={() => setPlayingGame(null)}
       />
 
-      {/* iPad-style Navigation Bar Hint */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-6 px-8 py-4 glass-panel border border-white/10 rounded-full shadow-2xl">
         <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
         <span className="text-xs font-medium text-white/60 tracking-widest uppercase">PWA Mode Active</span>
