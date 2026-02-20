@@ -2,14 +2,14 @@
   "games": [
     {
       "id": "1",
-      "title": "Super Mario World 2",
+      "title": "Super Mario World",
       "platform": "SNES",
       "genre": "Platformer",
-      "releaseYear": 1995,
+      "releaseYear": 1990,
       "coverId": "mario-box",
-      "romUrl": "https://example.com/smw2.chd",
-      "romSize": "2.3 MB",
-      "format": "chd"
+      "romUrl": "https://example.com/snes/smw.sfc",
+      "romSize": "512 KB",
+      "format": "zip"
     },
     {
       "id": "2",
@@ -18,53 +18,31 @@
       "genre": "Adventure",
       "releaseYear": 1998,
       "coverId": "zelda-box",
-      "romUrl": "https://example.com/oot.z64",
-      "romSize": "32.0 MB",
+      "romUrl": "https://example.com/n64/zelda.z64",
+      "romSize": "32 MB",
       "format": "zip"
     },
     {
       "id": "3",
-      "title": "Metroid Dread (Mock)",
-      "platform": "Switch",
-      "genre": "Metroidvania",
-      "releaseYear": 2021,
-      "coverId": "metroid-box",
-      "romUrl": "https://example.com/metroid.iso",
-      "romSize": "4.1 GB",
-      "format": "iso"
-    },
-    {
-      "id": "4",
-      "title": "Pokémon Crystal",
-      "platform": "GBC",
-      "genre": "RPG",
-      "releaseYear": 2000,
-      "coverId": "pokemon-box",
-      "romUrl": "https://example.com/crystal.gbc",
-      "romSize": "1.0 MB",
-      "format": "zip"
-    },
-    {
-      "id": "5",
       "title": "Final Fantasy VII",
-      "platform": "PS1",
+      "platform": "PlayStation",
       "genre": "RPG",
       "releaseYear": 1997,
       "coverId": "ff-box",
-      "romUrl": "https://example.com/ff7.chd",
-      "romSize": "1.4 GB",
+      "romUrl": "https://example.com/ps1/ff7.chd",
+      "romSize": "450 MB",
       "format": "chd"
     },
     {
-      "id": "6",
-      "title": "Sonic Adventure 2",
-      "platform": "Dreamcast",
-      "genre": "Platformer",
-      "releaseYear": 2001,
-      "coverId": "sonic-box",
-      "romUrl": "https://example.com/sonic.gdi",
-      "romSize": "1.1 GB",
-      "format": "chd"
+      "id": "4",
+      "title": "Monster Hunter Freedom Unite",
+      "platform": "PSP",
+      "genre": "Action",
+      "releaseYear": 2008,
+      "coverId": "pokemon-box",
+      "romUrl": "https://example.com/psp/mhfu.iso",
+      "romSize": "800 MB",
+      "format": "iso"
     }
   ]
 }

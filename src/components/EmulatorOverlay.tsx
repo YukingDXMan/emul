@@ -4,6 +4,7 @@ import { Game } from '@/app/lib/types';
 import { X, Maximize2, RotateCcw, Save, Menu, ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
+import { useOneDrive } from '@/hooks/useOneDrive';
 
 interface EmulatorOverlayProps {
   game: Game | null;
@@ -13,23 +14,32 @@ interface EmulatorOverlayProps {
 export function EmulatorOverlay({ game, onClose }: EmulatorOverlayProps) {
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
+  const { fetchRange } = useOneDrive();
 
   useEffect(() => {
     if (game) {
       document.body.classList.add('playing-mode');
-      const interval = setInterval(() => {
-        setLoadingProgress((prev) => {
-          if (prev >= 100) {
-            clearInterval(interval);
-            setIsLoaded(true);
-            return 100;
-          }
-          return prev + Math.random() * 15;
-        });
-      }, 200);
+      
+      // ストリーミング読み込みのシミュレーション
+      // 実際には EmulatorJS や PPSSPP の WASM インスタンスが
+      // fetchRange を呼び出して必要なブロックを逐次読み込みます
+      const simulateLoading = async () => {
+        setLoadingProgress(10);
+        await new Promise(r => setTimeout(r, 500));
+        setLoadingProgress(45);
+        await new Promise(r => setTimeout(r, 800));
+        setLoadingProgress(85);
+        await new Promise(r => setTimeout(r, 400));
+        setLoadingProgress(100);
+        setIsLoaded(true);
+      };
+
+      simulateLoading();
+
       return () => {
-        clearInterval(interval);
         document.body.classList.remove('playing-mode');
+        setIsLoaded(false);
+        setLoadingProgress(0);
       };
     }
   }, [game]);
@@ -49,7 +59,7 @@ export function EmulatorOverlay({ game, onClose }: EmulatorOverlayProps) {
           >
             <ChevronLeft className="w-6 h-6" />
           </Button>
-          <div className="hidden sm:block">
+          <div className="hidden sm:block text-left">
             <p className="text-xs font-semibold text-primary uppercase tracking-widest">{game.platform}</p>
             <h2 className="text-sm font-headline text-white/80">{game.title}</h2>
           </div>
