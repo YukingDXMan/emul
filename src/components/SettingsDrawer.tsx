@@ -3,8 +3,9 @@
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { OneDriveAccount } from '@/app/lib/types';
-import { Cloud, Plus, Trash2, HardDrive, ShieldCheck, Database } from 'lucide-react';
+import { Cloud, Plus, Trash2, HardDrive, ShieldCheck, Database, FolderSync, AlertCircle } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { useFileSystem } from '@/hooks/useFileSystem';
 
 interface SettingsDrawerProps {
   isOpen: boolean;
@@ -15,20 +16,67 @@ interface SettingsDrawerProps {
 }
 
 export function SettingsDrawer({ isOpen, onClose, accounts, onAddAccount, onRemoveAccount }: SettingsDrawerProps) {
+  const { isSupported, isConnected, requestPermission, directoryHandle } = useFileSystem();
+
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <SheetContent className="bg-card border-l-white/5 w-full sm:max-w-md p-6">
+      <SheetContent className="bg-card border-l-white/5 w-full sm:max-w-md p-6 overflow-y-auto">
         <SheetHeader className="mb-8">
           <SheetTitle className="text-2xl font-headline font-bold text-white flex items-center gap-2">
             <Cloud className="w-6 h-6 text-primary" />
-            Cloud Storage Nodes
+            Cloud & Storage Nodes
           </SheetTitle>
           <SheetDescription className="text-white/40">
-            Connect multiple OneDrive accounts to stream larger ROM libraries.
+            Connect multiple OneDrive accounts and local folders for high-speed sync.
           </SheetDescription>
         </SheetHeader>
 
-        <div className="space-y-6">
+        <div className="space-y-8">
+          {/* Local Directory Sync Section */}
+          <section className="space-y-4">
+            <h3 className="text-xs font-semibold text-primary uppercase tracking-widest flex items-center gap-2">
+              <FolderSync className="w-3.5 h-3.5" />
+              Local Save Sync
+            </h3>
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-4">
+              {!isSupported ? (
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive">
+                  <AlertCircle className="w-5 h-5 shrink-0" />
+                  <p className="text-xs leading-relaxed">
+                    Your browser does not support Local File Access. Save data will be kept in browser storage.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-white">
+                        {isConnected ? 'Folder Linked' : 'No Folder Linked'}
+                      </p>
+                      <p className="text-[10px] text-white/40">
+                        {isConnected ? `Current: ${directoryHandle?.name}` : 'Link a folder to auto-sync .sav files'}
+                      </p>
+                    </div>
+                    <Button 
+                      size="sm" 
+                      onClick={requestPermission}
+                      className={`h-9 rounded-full px-4 ${isConnected ? 'bg-secondary text-secondary-foreground hover:bg-secondary/80' : 'bg-primary text-primary-foreground'}`}
+                    >
+                      {isConnected ? 'Change Folder' : 'Link Folder'}
+                    </Button>
+                  </div>
+                  {isConnected && (
+                    <div className="flex items-center gap-2 text-[10px] text-primary/60">
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      Direct writing to local storage enabled.
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </section>
+
+          {/* Connected Accounts Section */}
           <section className="space-y-4">
             <div className="flex justify-between items-center">
               <h3 className="text-xs font-semibold text-primary uppercase tracking-widest">Connected Accounts</h3>

@@ -1,10 +1,11 @@
 "use client";
 
 import { Game } from '@/app/lib/types';
-import { X, Maximize2, RotateCcw, Save, Menu, ChevronLeft } from 'lucide-react';
+import { X, Maximize2, RotateCcw, Save, Menu, ChevronLeft, FolderCheck, CloudDownload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import { useOneDrive } from '@/hooks/useOneDrive';
+import { useFileSystem } from '@/hooks/useFileSystem';
 
 interface EmulatorOverlayProps {
   game: Game | null;
@@ -15,14 +16,12 @@ export function EmulatorOverlay({ game, onClose }: EmulatorOverlayProps) {
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const { fetchRange } = useOneDrive();
+  const { isConnected: isLocalSyncConnected } = useFileSystem();
 
   useEffect(() => {
     if (game) {
       document.body.classList.add('playing-mode');
       
-      // ストリーミング読み込みのシミュレーション
-      // 実際には EmulatorJS や PPSSPP の WASM インスタンスが
-      // fetchRange を呼び出して必要なブロックを逐次読み込みます
       const simulateLoading = async () => {
         setLoadingProgress(10);
         await new Promise(r => setTimeout(r, 500));
@@ -66,6 +65,12 @@ export function EmulatorOverlay({ game, onClose }: EmulatorOverlayProps) {
         </div>
 
         <div className="flex items-center gap-3 pointer-events-auto">
+          {isLocalSyncConnected && (
+            <div className="flex items-center gap-2 bg-primary/20 border border-primary/30 px-3 py-1.5 rounded-full mr-2">
+              <FolderCheck className="w-4 h-4 text-primary" />
+              <span className="text-[10px] font-bold text-primary uppercase tracking-tighter">Local Sync Active</span>
+            </div>
+          )}
           <Button variant="ghost" size="icon" className="w-11 h-11 rounded-full bg-white/10 backdrop-blur-md border border-white/10">
             <Save className="w-5 h-5 text-white/70" />
           </Button>
@@ -80,7 +85,7 @@ export function EmulatorOverlay({ game, onClose }: EmulatorOverlayProps) {
         {!isLoaded && (
           <div className="flex flex-col items-center gap-6 animate-pulse">
             <div className="w-24 h-24 rounded-3xl bg-primary flex items-center justify-center shadow-2xl shadow-primary/30 rotate-12">
-              <RotateCcw className="w-10 h-10 text-primary-foreground animate-spin" />
+              <CloudDownload className="w-10 h-10 text-primary-foreground" />
             </div>
             <div className="w-64 space-y-2">
               <div className="flex justify-between text-sm text-white/40">
