@@ -2,47 +2,69 @@
   "games": [
     {
       "id": "1",
-      "title": "Super Mario World",
+      "title": "Super Plumber Adventure",
       "platform": "SNES",
       "genre": "Platformer",
       "releaseYear": 1990,
       "coverId": "mario-box",
-      "romUrl": "https://example.com/snes/smw.sfc",
-      "romSize": "512 KB",
+      "romUrl": "https://example.com/roms/snes/mario.zip",
+      "romSize": "1.2 MB",
       "format": "zip"
     },
     {
       "id": "2",
-      "title": "The Legend of Zelda: Ocarina of Time",
-      "platform": "N64",
-      "genre": "Adventure",
-      "releaseYear": 1998,
+      "title": "Legend of the Golden Triangle",
+      "platform": "GBA",
+      "genre": "Action-Adventure",
+      "releaseYear": 2004,
       "coverId": "zelda-box",
-      "romUrl": "https://example.com/n64/zelda.z64",
-      "romSize": "32 MB",
+      "romUrl": "https://example.com/roms/gba/zelda.zip",
+      "romSize": "16 MB",
       "format": "zip"
     },
     {
       "id": "3",
-      "title": "Final Fantasy VII",
+      "title": "Space Bounty Hunter",
+      "platform": "SNES",
+      "genre": "Action",
+      "releaseYear": 1994,
+      "coverId": "metroid-box",
+      "romUrl": "https://example.com/roms/snes/metroid.zip",
+      "romSize": "3 MB",
+      "format": "zip"
+    },
+    {
+      "id": "4",
+      "title": "Pocket Creatures: Emerald",
+      "platform": "GBA",
+      "genre": "RPG",
+      "releaseYear": 2004,
+      "coverId": "pokemon-box",
+      "romUrl": "https://example.com/roms/gba/pokemon.zip",
+      "romSize": "16 MB",
+      "format": "zip"
+    },
+    {
+      "id": "5",
+      "title": "Fast Blue Hedgehog",
+      "platform": "Genesis",
+      "genre": "Platformer",
+      "releaseYear": 1991,
+      "coverId": "sonic-box",
+      "romUrl": "https://example.com/roms/gen/sonic.zip",
+      "romSize": "1 MB",
+      "format": "zip"
+    },
+    {
+      "id": "6",
+      "title": "Final Quest VII",
       "platform": "PlayStation",
       "genre": "RPG",
       "releaseYear": 1997,
       "coverId": "ff-box",
-      "romUrl": "https://example.com/ps1/ff7.chd",
+      "romUrl": "https://example.com/roms/psx/ff7.chd",
       "romSize": "450 MB",
       "format": "chd"
-    },
-    {
-      "id": "4",
-      "title": "Monster Hunter Freedom Unite",
-      "platform": "PSP",
-      "genre": "Action",
-      "releaseYear": 2008,
-      "coverId": "pokemon-box",
-      "romUrl": "https://example.com/psp/mhfu.iso",
-      "romSize": "800 MB",
-      "format": "iso"
     }
   ]
 }
