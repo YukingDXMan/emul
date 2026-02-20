@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
@@ -6,6 +7,7 @@ import { Loader2, AlertCircle } from 'lucide-react';
 
 interface EmulatorContainerProps {
   game: Game;
+  directoryHandle?: FileSystemDirectoryHandle | null;
   onReady?: () => void;
   onError?: (err: string) => void;
 }
@@ -18,42 +20,62 @@ declare global {
     EJS_pathtodata: string;
     EJS_startOnLoaded: boolean;
     EJS_onGameStart: () => void;
+    EJS_onSave: (data: { name: string; data: Uint8Array }) => void;
+    EJS_onLoad: () => void;
   }
 }
 
 /**
  * EmulatorJSをラップし、iPadのブラウザ上で動作させるためのコンテナ
+ * セーブデータのローカル同期(FileSystem API)との架け橋を担います
  */
-export function EmulatorContainer({ game, onReady, onError }: EmulatorContainerProps) {
+export function EmulatorContainer({ game, directoryHandle, onReady, onError }: EmulatorContainerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // すでにスクリプトが読み込まれている場合は一旦クリア
+    // 既存のスクリプトとキャンバスをクリア
     const existingScript = document.getElementById('ejs-loader');
     if (existingScript) existingScript.remove();
 
-    // エミュレータの設定
-    // プラットフォームに応じたコアの選択
     const getCore = (platform: string) => {
       switch (platform.toLowerCase()) {
         case 'gba': return 'gba';
         case 'psp': return 'ppsspp';
         case 'snes': return 'snes';
         case 'nes': return 'nes';
+        case 'psx': return 'beetle-psx';
         default: return 'gba';
       }
     };
 
+    // EmulatorJSの設定
     window.EJS_player = '#game-container';
     window.EJS_core = getCore(game.platform);
     window.EJS_gameUrl = game.romUrl;
-    window.EJS_pathtodata = '/lib/emulatorjs/data/'; // public/lib/emulatorjs/data/ を想定
+    window.EJS_pathtodata = '/lib/emulatorjs/data/'; 
     window.EJS_startOnLoaded = true;
+
+    // ゲーム開始時の処理
     window.EJS_onGameStart = () => {
       setIsLoading(false);
       onReady?.();
+    };
+
+    // セーブデータ発生時の処理 (Phase 3: Local Sync)
+    window.EJS_onSave = async (saveData) => {
+      if (!directoryHandle) return;
+      try {
+        const saveFileName = `${game.id}.sav`;
+        const fileHandle = await directoryHandle.getFileHandle(saveFileName, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(saveData.data);
+        await writable.close();
+        console.log(`Saved to local folder: ${saveFileName}`);
+      } catch (err) {
+        console.error('Failed to sync save to local folder:', err);
+      }
     };
 
     const script = document.createElement('script');
@@ -62,7 +84,7 @@ export function EmulatorContainer({ game, onReady, onError }: EmulatorContainerP
     script.async = true;
 
     script.onerror = () => {
-      const msg = 'Emulator engine failed to load. Please check if assets are in public/lib/emulatorjs/';
+      const msg = 'Emulator engine failed to load. Please ensure assets are in public/lib/emulatorjs/';
       setError(msg);
       onError?.(msg);
     };
@@ -70,12 +92,11 @@ export function EmulatorContainer({ game, onReady, onError }: EmulatorContainerP
     document.body.appendChild(script);
 
     return () => {
-      // クリーンアップ
       const canvas = containerRef.current?.querySelector('canvas');
       if (canvas) canvas.remove();
       if (script.parentNode) script.parentNode.removeChild(script);
     };
-  }, [game]);
+  }, [game, directoryHandle]);
 
   return (
     <div className="relative w-full h-full flex items-center justify-center bg-black overflow-hidden">

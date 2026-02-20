@@ -1,70 +1,99 @@
+
 "use client";
 
 import { cn } from '@/lib/utils';
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Menu, Square, Circle, Triangle, X } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Square, Circle, Triangle, X } from 'lucide-react';
+import { useCallback } from 'react';
 
 interface VirtualControllerProps {
   platform: string;
   className?: string;
 }
 
+/**
+ * iPadOSのタッチ操作をエミュレータのキー入力に変換するコンポーネント
+ */
 export function VirtualController({ platform, className }: VirtualControllerProps) {
-  // iPadの大きな画面で親指が届きやすい位置に配置
+  // キーイベントをエミュレートする関数
+  const sendKey = useCallback((keyCode: string, type: 'keydown' | 'keyup') => {
+    const event = new KeyboardEvent(type, {
+      key: keyCode,
+      code: keyCode,
+      bubbles: true,
+      cancelable: true,
+    });
+    document.dispatchEvent(event);
+  }, []);
+
+  const handlePress = (key: string) => sendKey(key, 'keydown');
+  const handleRelease = (key: string) => sendKey(key, 'keyup');
+
+  // EmulatorJSのデフォルトマッピング（一部抜粋）:
+  // 方向キー: ArrowUp, ArrowDown, ArrowLeft, ArrowRight
+  // A: x, B: z, X: s, Y: a
+  // Start: Enter, Select: Shift
+  // L: q, R: w
+
+  const Button = ({ children, keyCode, className: btnClass }: any) => (
+    <button 
+      onPointerDown={() => handlePress(keyCode)}
+      onPointerUp={() => handleRelease(keyCode)}
+      onPointerLeave={() => handleRelease(keyCode)}
+      className={cn("flex items-center justify-center bg-white/5 border border-white/10 active:bg-primary/20 active:scale-95 transition-all touch-none", btnClass)}
+    >
+      {children}
+    </button>
+  );
+
   return (
     <div className={cn("absolute inset-0 pointer-events-none z-20 flex justify-between p-8 select-none", className)}>
-      {/* Left Side: D-Pad & Joystick Area */}
+      {/* Left Side: D-Pad */}
       <div className="flex flex-col justify-end gap-12 pb-12">
-        <div className="relative w-40 h-40 bg-white/5 backdrop-blur-md rounded-full border border-white/10 flex items-center justify-center pointer-events-auto active:bg-white/10 transition-colors">
+        <div className="relative w-40 h-40 bg-white/5 backdrop-blur-md rounded-full border border-white/10 flex items-center justify-center pointer-events-auto">
            <div className="grid grid-cols-3 grid-rows-3 gap-1">
              <div />
-             <button className="w-10 h-10 flex items-center justify-center bg-white/10 rounded-t-lg active:scale-90"><ChevronUp className="w-6 h-6" /></button>
+             <Button keyCode="ArrowUp" className="w-10 h-10 rounded-t-lg"><ChevronUp className="w-6 h-6" /></Button>
              <div />
-             <button className="w-10 h-10 flex items-center justify-center bg-white/10 rounded-l-lg active:scale-90"><ChevronLeft className="w-6 h-6" /></button>
+             <Button keyCode="ArrowLeft" className="w-10 h-10 rounded-l-lg"><ChevronLeft className="w-6 h-6" /></Button>
              <div className="w-10 h-10 bg-white/5 rounded-sm" />
-             <button className="w-10 h-10 flex items-center justify-center bg-white/10 rounded-r-lg active:scale-90"><ChevronRight className="w-6 h-6" /></button>
+             <Button keyCode="ArrowRight" className="w-10 h-10 rounded-r-lg"><ChevronRight className="w-6 h-6" /></Button>
              <div />
-             <button className="w-10 h-10 flex items-center justify-center bg-white/10 rounded-b-lg active:scale-90"><ChevronDown className="w-6 h-6" /></button>
+             <Button keyCode="ArrowDown" className="w-10 h-10 rounded-b-lg"><ChevronDown className="w-6 h-6" /></Button>
              <div />
            </div>
-        </div>
-        
-        {/* Analog Stick Placeholder */}
-        <div className="w-24 h-24 rounded-full bg-white/5 border border-white/10 flex items-center justify-center pointer-events-auto">
-          <div className="w-12 h-12 rounded-full bg-white/20 shadow-inner" />
         </div>
       </div>
 
       {/* Middle: Select/Start */}
       <div className="flex flex-col justify-end pb-8 gap-4 items-center">
         <div className="flex gap-4">
-          <button className="px-6 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold text-white/40 tracking-widest uppercase pointer-events-auto active:bg-white/10">Select</button>
-          <button className="px-6 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold text-white/40 tracking-widest uppercase pointer-events-auto active:bg-white/10">Start</button>
+          <Button keyCode="Shift" className="px-6 py-2 rounded-full text-[10px] font-bold text-white/40 tracking-widest uppercase pointer-events-auto">Select</Button>
+          <Button keyCode="Enter" className="px-6 py-2 rounded-full text-[10px] font-bold text-white/40 tracking-widest uppercase pointer-events-auto">Start</Button>
         </div>
       </div>
 
       {/* Right Side: Action Buttons */}
       <div className="flex flex-col justify-end pb-12">
         <div className="relative w-44 h-44 pointer-events-auto">
-          {/* Action Pad Layout */}
-          <button className="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all">
+          <Button keyCode="s" className="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full">
             {platform === 'PSP' ? <Triangle className="w-6 h-6 text-green-400" /> : <span className="text-xl font-bold">X</span>}
-          </button>
-          <button className="absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all">
+          </Button>
+          <Button keyCode="z" className="absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full">
             {platform === 'PSP' ? <X className="w-6 h-6 text-blue-400" /> : <span className="text-xl font-bold">B</span>}
-          </button>
-          <button className="absolute left-0 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all">
+          </Button>
+          <Button keyCode="a" className="absolute left-0 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full">
             {platform === 'PSP' ? <Square className="w-6 h-6 text-pink-400" /> : <span className="text-xl font-bold">Y</span>}
-          </button>
-          <button className="absolute right-0 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all">
+          </Button>
+          <Button keyCode="x" className="absolute right-0 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full">
             {platform === 'PSP' ? <Circle className="w-6 h-6 text-red-400" /> : <span className="text-xl font-bold">A</span>}
-          </button>
+          </Button>
         </div>
       </div>
 
-      {/* Shoulder Buttons (Top Corner) */}
+      {/* Shoulder Buttons */}
       <div className="absolute top-24 inset-x-8 flex justify-between pointer-events-none">
-        <button className="w-32 h-12 rounded-xl bg-white/5 border border-white/10 pointer-events-auto active:bg-white/20 text-xs font-bold text-white/20">L1</button>
-        <button className="w-32 h-12 rounded-xl bg-white/5 border border-white/10 pointer-events-auto active:bg-white/20 text-xs font-bold text-white/20">R1</button>
+        <Button keyCode="q" className="w-32 h-12 rounded-xl pointer-events-auto text-xs font-bold text-white/20">L</Button>
+        <Button keyCode="w" className="w-32 h-12 rounded-xl pointer-events-auto text-xs font-bold text-white/20">R</Button>
       </div>
     </div>
   );
