@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 280 11% 10%;
+    --background: 280 11% 6%;
     --foreground: 0 0% 98%;
-    --card: 280 11% 12%;
+    --card: 280 11% 10%;
     --card-foreground: 0 0% 98%;
-    --popover: 280 11% 10%;
+    --popover: 280 11% 8%;
     --popover-foreground: 0 0% 98%;
-    --primary: 267 47% 69%;
-    --primary-foreground: 280 11% 10%;
-    --secondary: 217 100% 85%;
-    --secondary-foreground: 280 11% 10%;
-    --muted: 280 11% 16%;
-    --muted-foreground: 280 5% 70%;
-    --accent: 217 100% 85%;
-    --accent-foreground: 280 11% 10%;
+    --primary: 267 77% 75%;
+    --primary-foreground: 280 11% 6%;
+    --secondary: 217 100% 88%;
+    --secondary-foreground: 280 11% 6%;
+    --muted: 280 11% 14%;
+    --muted-foreground: 280 5% 65%;
+    --accent: 217 100% 88%;
+    --accent-foreground: 280 11% 6%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 280 11% 20%;
-    --input: 280 11% 20%;
-    --ring: 267 47% 69%;
-    --radius: 1rem;
+    --border: 280 11% 18%;
+    --input: 280 11% 18%;
+    --ring: 267 77% 75%;
+    --radius: 1.25rem;
   }
 }
 
@@ -31,10 +31,12 @@
   * {
     @apply border-border;
     -webkit-tap-highlight-color: transparent;
+    outline: none !important;
   }
   body {
     @apply bg-background text-foreground font-body overflow-x-hidden selection:bg-primary/30;
     user-select: none;
+    -webkit-touch-callout: none;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline tracking-tight;
@@ -42,19 +44,21 @@
 }
 
 .glass-panel {
-  @apply bg-card/60 backdrop-blur-xl border border-white/5 shadow-2xl;
+  @apply bg-card/70 backdrop-blur-2xl border border-white/5 shadow-2xl;
 }
 
 .game-grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 1.5rem;
-  padding: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+  padding: 1.25rem;
 }
 
 @media (min-width: 768px) {
   .game-grid-container {
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.75rem;
+    padding: 1.75rem;
   }
 }
 
@@ -63,10 +67,31 @@
   display: none;
 }
 
-/* Prevent iPad gestures when playing */
+/* Prevent iPad gestures and scrolling when playing */
 .playing-mode {
-  touch-action: none;
-  overflow: hidden;
-  position: fixed;
-  inset: 0;
+  touch-action: none !important;
+  overflow: hidden !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Button Active Effect for Touch */
+button:active {
+  @apply scale-95 opacity-80 transition-all duration-75;
+}
+
+/* Custom shadow for virtual buttons */
+.v-button-shadow {
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.98); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
 }
