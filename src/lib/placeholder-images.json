@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Futuristic retro gaming background",
+      "imageUrl": "https://images.unsplash.com/photo-1623910270913-3e0294a1c765?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyZXRybyUyMGdhbWluZ3xlbnwwfHx8fDE3NzE1OTkwMzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "retro gaming"
+    },
+    {
+      "id": "mario-box",
+      "description": "Classic platformer game art",
+      "imageUrl": "https://images.unsplash.com/photo-1631477212428-d39c7fa8bccf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYXJpbyUyMGdhbWV8ZW58MHx8fHwxNzcxNTk5MDM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mario game"
+    },
+    {
+      "id": "zelda-box",
+      "description": "Adventure game art",
+      "imageUrl": "https://images.unsplash.com/photo-1760114333175-0143a2a446da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhZHZlbnR1cmUlMjBnYW1lfGVufDB8fHx8MTc3MTU5MDE1OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "adventure game"
+    },
+    {
+      "id": "metroid-box",
+      "description": "Sci-fi action game art",
+      "imageUrl": "https://images.unsplash.com/photo-1751916941113-6489c9681b8e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzY2ktZmklMjBnYW1lfGVufDB8fHx8MTc3MTUwMDU4NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sci-fi game"
+    },
+    {
+      "id": "pokemon-box",
+      "description": "Monster tamer game art",
+      "imageUrl": "https://images.unsplash.com/photo-1759663174699-d0e64ed0fb66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtb25zdGVyJTIwZ2FtZXxlbnwwfHx8fDE3NzE1OTkwMzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "monster game"
+    },
+    {
+      "id": "sonic-box",
+      "description": "Speed platformer game art",
+      "imageUrl": "https://images.unsplash.com/photo-1760900954318-78200d9d6f78?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzb25pYyUyMGdhbWV8ZW58MHx8fHwxNzcxNTk5MDM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sonic game"
+    },
+    {
+      "id": "ff-box",
+      "description": "RPG game art",
+      "imageUrl": "https://images.unsplash.com/photo-1662072628094-8ab48e7b62ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxycGclMjBnYW1lfGVufDB8fHx8MTc3MTU5OTAzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rpg game"
+    }
+  ]
 }
