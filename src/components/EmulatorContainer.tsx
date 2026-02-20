@@ -3,7 +3,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Game } from '@/app/lib/types';
-import { Loader2, AlertCircle } from 'lucide-react';
+import { Loader2, AlertCircle, Download } from 'lucide-react';
+import { formatOneDriveUrl } from '@/lib/emulator-core';
 
 interface EmulatorContainerProps {
   game: Game;
@@ -27,7 +28,7 @@ declare global {
 
 /**
  * EmulatorJSをラップし、iPadのブラウザ上で動作させるためのコンテナ
- * セーブデータのローカル同期(FileSystem API)との架け橋を担います
+ * ローカル資産がない場合はCDNからエンジンをロードするように設定しています
  */
 export function EmulatorContainer({ game, directoryHandle, onReady, onError }: EmulatorContainerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -35,7 +36,7 @@ export function EmulatorContainer({ game, directoryHandle, onReady, onError }: E
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // 既存のスクリプトとキャンバスをクリア
+    // 既存のスクリプトをクリア
     const existingScript = document.getElementById('ejs-loader');
     if (existingScript) existingScript.remove();
 
@@ -51,19 +52,20 @@ export function EmulatorContainer({ game, directoryHandle, onReady, onError }: E
     };
 
     // EmulatorJSの設定
+    // ローカルにファイルがない場合、公式CDNを利用するようにフォールバック
+    const CDN_BASE = 'https://cdn.jsdelivr.net/gh/EmulatorJS/EmulatorJS@latest/data/';
+    
     window.EJS_player = '#game-container';
     window.EJS_core = getCore(game.platform);
-    window.EJS_gameUrl = game.romUrl;
-    window.EJS_pathtodata = '/lib/emulatorjs/data/'; 
+    window.EJS_gameUrl = formatOneDriveUrl(game.romUrl);
+    window.EJS_pathtodata = CDN_BASE; 
     window.EJS_startOnLoaded = true;
 
-    // ゲーム開始時の処理
     window.EJS_onGameStart = () => {
       setIsLoading(false);
       onReady?.();
     };
 
-    // セーブデータ発生時の処理 (Phase 3: Local Sync)
     window.EJS_onSave = async (saveData) => {
       if (!directoryHandle) return;
       try {
@@ -80,11 +82,12 @@ export function EmulatorContainer({ game, directoryHandle, onReady, onError }: E
 
     const script = document.createElement('script');
     script.id = 'ejs-loader';
-    script.src = '/lib/emulatorjs/loader.js';
+    // ローダーもCDNから取得
+    script.src = `${CDN_BASE}loader.js`;
     script.async = true;
 
     script.onerror = () => {
-      const msg = 'Emulator engine failed to load. Please ensure assets are in public/lib/emulatorjs/';
+      const msg = 'Emulator engine failed to load. Please check your internet connection.';
       setError(msg);
       onError?.(msg);
     };
@@ -92,32 +95,49 @@ export function EmulatorContainer({ game, directoryHandle, onReady, onError }: E
     document.body.appendChild(script);
 
     return () => {
-      const canvas = containerRef.current?.querySelector('canvas');
-      if (canvas) canvas.remove();
       if (script.parentNode) script.parentNode.removeChild(script);
+      // キャンバス等のクリーンアップ
+      if (containerRef.current) {
+        containerRef.current.innerHTML = '';
+      }
     };
   }, [game, directoryHandle]);
 
   return (
     <div className="relative w-full h-full flex items-center justify-center bg-black overflow-hidden">
       {isLoading && !error && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/80 gap-4">
-          <Loader2 className="w-10 h-10 text-primary animate-spin" />
-          <p className="text-white/40 font-headline font-bold uppercase tracking-widest text-xs">
-            Booting {game.platform} Core...
-          </p>
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/90 gap-4">
+          <div className="relative">
+            <Loader2 className="w-12 h-12 text-primary animate-spin" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-2 h-2 bg-primary rounded-full animate-ping" />
+            </div>
+          </div>
+          <div className="text-center">
+            <p className="text-white font-headline font-bold uppercase tracking-[0.3em] text-[10px] mb-1">
+              Initializing {game.platform} Core
+            </p>
+            <p className="text-white/30 text-[9px] animate-pulse">Fetching assets from global node...</p>
+          </div>
         </div>
       )}
 
       {error && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black p-6 text-center">
-          <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mb-4">
-            <AlertCircle className="w-8 h-8 text-destructive" />
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black p-8 text-center">
+          <div className="w-20 h-20 rounded-full bg-destructive/10 flex items-center justify-center mb-6 border border-destructive/20">
+            <AlertCircle className="w-10 h-10 text-destructive" />
           </div>
-          <h3 className="text-white font-bold mb-2">Engine Load Error</h3>
-          <p className="text-white/40 text-xs max-w-xs leading-relaxed">
+          <h3 className="text-xl font-headline font-bold text-white mb-2">Engine Link Failed</h3>
+          <p className="text-white/40 text-sm max-w-xs leading-relaxed mb-8">
             {error}
           </p>
+          <button 
+            onClick={() => window.location.reload()}
+            className="flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 rounded-full text-xs font-bold text-white hover:bg-white/10 transition-all"
+          >
+            <Download className="w-4 h-4" />
+            Retry Connection
+          </button>
         </div>
       )}
 

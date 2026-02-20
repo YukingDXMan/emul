@@ -1,7 +1,8 @@
+
 {
   "games": [
     {
-      "id": "pokemon-emerald",
+      "id": "pokemon-emerald-jp",
       "title": "ポケットモンスター エメラルド",
       "platform": "GBA",
       "genre": "RPG",
@@ -12,37 +13,26 @@
       "format": "gba"
     },
     {
-      "id": "1",
-      "title": "Persona 3 Portable",
-      "platform": "PSP",
-      "genre": "RPG",
-      "releaseYear": 2009,
-      "coverId": "ff-box",
-      "romUrl": "https://example.com/p3p.iso",
-      "romSize": "1.1GB",
-      "format": "iso"
-    },
-    {
-      "id": "2",
-      "title": "Super Mario World",
-      "platform": "SNES",
+      "id": "mario-advance-4",
+      "title": "Super Mario Advance 4",
+      "platform": "GBA",
       "genre": "Platformer",
-      "releaseYear": 1990,
+      "releaseYear": 2003,
       "coverId": "mario-box",
-      "romUrl": "https://example.com/smw.zip",
-      "romSize": "512KB",
-      "format": "zip"
+      "romUrl": "/roms/mario.gba",
+      "romSize": "8MB",
+      "format": "gba"
     },
     {
-      "id": "3",
-      "title": "The Legend of Zelda: Ocarina of Time",
-      "platform": "N64",
+      "id": "zelda-minish-cap",
+      "title": "The Legend of Zelda: The Minish Cap",
+      "platform": "GBA",
       "genre": "Adventure",
-      "releaseYear": 1998,
+      "releaseYear": 2004,
       "coverId": "zelda-box",
-      "romUrl": "https://example.com/oot.z64",
-      "romSize": "32MB",
-      "format": "bin"
+      "romUrl": "/roms/zelda.gba",
+      "romSize": "16MB",
+      "format": "gba"
     }
   ]
 }

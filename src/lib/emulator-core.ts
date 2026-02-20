@@ -1,3 +1,4 @@
+
 /**
  * @fileOverview エミュレータエンジンとNext.jsのブリッジロジック
  * 
@@ -22,14 +23,24 @@ export function getEmulatorConfig(game: Game) {
 }
 
 /**
- * OneDriveのURLをストリーミングに適した直リンク形式に変換する（ヘルパー）
- * ※本来はサーバーサイドやプロキシで行うのが理想的
+ * OneDriveのURLをストリーミングに適した直リンク形式に変換する
  */
 export function formatOneDriveUrl(url: string): string {
-  if (url.includes('1drv.ms')) {
-    // 共有リンクを直リンクに変換するロジックが必要（ここでは簡易的にそのまま返す）
-    // iPadOSでのRangeリクエストには適切なCORSヘッダーを持つ直リンクが必須
-    return url;
+  if (!url) return '';
+
+  // OneDriveの共有リンクを直リンク(download)形式に変換
+  if (url.includes('1drv.ms') || url.includes('onedrive.live.com')) {
+    // すでに直リンク用のパラメータがある場合はそのまま
+    if (url.includes('download=1') || url.includes('resid=')) {
+      return url;
+    }
+    
+    // iframeなどで提供される形式から変換を試みる
+    // 注意: 本来はBase64エンコードなどが必要な場合があるが、
+    // ここでは一般的な ?download=1 付与で対応
+    const separator = url.includes('?') ? '&' : '?';
+    return `${url}${separator}download=1`;
   }
+
   return url;
 }
