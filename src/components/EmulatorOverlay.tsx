@@ -4,9 +4,10 @@ import { Game } from '@/app/lib/types';
 import { ChevronLeft, FolderCheck, CloudDownload, Save, Menu, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
-import { useOneDrive } from '@/hooks/useOneDrive';
 import { useFileSystem } from '@/hooks/useFileSystem';
 import { VirtualController } from './VirtualController';
+import { EmulatorContainer } from './EmulatorContainer';
+import { useToast } from '@/hooks/use-toast';
 
 interface EmulatorOverlayProps {
   game: Game | null;
@@ -14,33 +15,17 @@ interface EmulatorOverlayProps {
 }
 
 export function EmulatorOverlay({ game, onClose }: EmulatorOverlayProps) {
-  const [loadingProgress, setLoadingProgress] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const [showControls, setShowControls] = useState(true);
-  const { fetchRange } = useOneDrive();
   const { isConnected: isLocalSyncConnected } = useFileSystem();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (game) {
       document.body.classList.add('playing-mode');
-      
-      const simulateLoading = async () => {
-        setLoadingProgress(10);
-        await new Promise(r => setTimeout(r, 500));
-        setLoadingProgress(45);
-        await new Promise(r => setTimeout(r, 800));
-        setLoadingProgress(85);
-        await new Promise(r => setTimeout(r, 400));
-        setLoadingProgress(100);
-        setIsLoaded(true);
-      };
-
-      simulateLoading();
-
       return () => {
         document.body.classList.remove('playing-mode');
         setIsLoaded(false);
-        setLoadingProgress(0);
       };
     }
   }, [game]);
@@ -92,50 +77,41 @@ export function EmulatorOverlay({ game, onClose }: EmulatorOverlayProps) {
 
       {/* Main Screen Container */}
       <div className="flex-1 flex items-center justify-center relative bg-[#050505] overflow-hidden">
-        {!isLoaded && (
-          <div className="flex flex-col items-center gap-8 animate-pulse">
-            <div className="w-28 h-28 rounded-3xl bg-primary flex items-center justify-center shadow-3xl shadow-primary/40 rotate-12 transition-transform hover:rotate-0">
-              <CloudDownload className="w-12 h-12 text-primary-foreground" />
-            </div>
-            <div className="w-72 space-y-3 text-center">
-              <div className="flex justify-between text-xs font-bold text-white/30 uppercase tracking-[0.2em]">
-                <span>Streaming Segments</span>
-                <span>{Math.round(loadingProgress)}%</span>
-              </div>
-              <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden shadow-inner">
-                <div className="h-full bg-primary transition-all duration-300" style={{ width: `${loadingProgress}%` }} />
-              </div>
-              <p className="text-[10px] text-white/20 font-medium">Optimizing for A13 Bionic Buffer...</p>
-            </div>
-          </div>
-        )}
-
-        {isLoaded && (
-          <div className="w-full h-full flex flex-col items-center justify-center p-0 sm:p-4">
-             {/* Virtual Screen (Aspect Ratio Controlled) */}
-            <div 
-              className={`relative bg-black shadow-[0_0_100px_rgba(0,0,0,0.5)] border-y sm:border border-white/5 flex items-center justify-center group transition-all duration-500 ${game.platform === 'PSP' ? 'aspect-[16/9] w-full max-w-6xl' : 'aspect-[4/3] h-full max-h-[90vh]'}`}
-              onClick={() => setShowControls(!showControls)}
-            >
-               {/* Scanlines / Retro Effect Overlay */}
-               <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%]" />
-               
-               <div className="text-white/10 font-headline text-5xl font-bold tracking-widest select-none drop-shadow-2xl">
-                 {game.platform}
-               </div>
-               
-               {/* Touch Overlay hint */}
+        <div className="w-full h-full flex flex-col items-center justify-center p-0 sm:p-4">
+           {/* Virtual Screen (Aspect Ratio Controlled) */}
+          <div 
+            className={`relative bg-black shadow-[0_0_100px_rgba(0,0,0,0.5)] border-y sm:border border-white/5 flex items-center justify-center group transition-all duration-500 ${game.platform === 'PSP' ? 'aspect-[16/9] w-full max-w-6xl' : 'aspect-[4/3] h-full max-h-[90vh]'}`}
+            onClick={() => setShowControls(!showControls)}
+          >
+             {/* Emulator Component */}
+             <EmulatorContainer 
+               game={game} 
+               onReady={() => setIsLoaded(true)}
+               onError={(err) => {
+                 toast({
+                   title: "Emulator Error",
+                   description: err,
+                   variant: "destructive"
+                 });
+               }}
+             />
+             
+             {/* Scanlines / Retro Effect Overlay */}
+             <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%]" />
+             
+             {/* Touch Overlay hint */}
+             {!isLoaded && (
                <div className="absolute bottom-12 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-[11px] font-bold text-white/30 opacity-0 group-hover:opacity-100 transition-all uppercase tracking-widest shadow-2xl">
-                 Tap screen for controls
+                 Mounting Core...
                </div>
+             )}
 
-               {/* Virtual Controls Integration */}
-               {showControls && (
-                 <VirtualController platform={game.platform} className="animate-in fade-in duration-300" />
-               )}
-            </div>
+             {/* Virtual Controls Integration */}
+             {showControls && isLoaded && (
+               <VirtualController platform={game.platform} className="animate-in fade-in duration-300" />
+             )}
           </div>
-        )}
+        </div>
       </div>
 
       {/* iPad Home Indicator Spacing */}
