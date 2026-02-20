@@ -7,7 +7,7 @@ export interface Game {
   coverUrl: string;
   romUrl: string;
   romSize: string;
-  format: 'chd' | 'iso' | 'cso' | 'bin' | 'zip';
+  format: 'chd' | 'iso' | 'cso' | 'bin' | 'zip' | 'gba';
 }
 
 export interface OneDriveAccount {

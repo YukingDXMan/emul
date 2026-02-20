@@ -1,70 +1,48 @@
 {
   "games": [
     {
-      "id": "1",
-      "title": "Super Plumber Adventure",
-      "platform": "SNES",
-      "genre": "Platformer",
-      "releaseYear": 1990,
-      "coverId": "mario-box",
-      "romUrl": "https://example.com/roms/snes/mario.zip",
-      "romSize": "1.2 MB",
-      "format": "zip"
-    },
-    {
-      "id": "2",
-      "title": "Legend of the Golden Triangle",
-      "platform": "GBA",
-      "genre": "Action-Adventure",
-      "releaseYear": 2004,
-      "coverId": "zelda-box",
-      "romUrl": "https://example.com/roms/gba/zelda.zip",
-      "romSize": "16 MB",
-      "format": "zip"
-    },
-    {
-      "id": "3",
-      "title": "Space Bounty Hunter",
-      "platform": "SNES",
-      "genre": "Action",
-      "releaseYear": 1994,
-      "coverId": "metroid-box",
-      "romUrl": "https://example.com/roms/snes/metroid.zip",
-      "romSize": "3 MB",
-      "format": "zip"
-    },
-    {
-      "id": "4",
-      "title": "Pocket Creatures: Emerald",
+      "id": "pokemon-emerald",
+      "title": "ポケットモンスター エメラルド",
       "platform": "GBA",
       "genre": "RPG",
       "releaseYear": 2004,
       "coverId": "pokemon-box",
-      "romUrl": "https://example.com/roms/gba/pokemon.zip",
-      "romSize": "16 MB",
-      "format": "zip"
+      "romUrl": "https://1drv.ms/u/c/6041d793c730183d/IQTkOanA7qx4QolMGYqP34zaASClChNFfCm__GqpO5id8ZA?download=1",
+      "romSize": "16MB",
+      "format": "gba"
     },
     {
-      "id": "5",
-      "title": "Fast Blue Hedgehog",
-      "platform": "Genesis",
-      "genre": "Platformer",
-      "releaseYear": 1991,
-      "coverId": "sonic-box",
-      "romUrl": "https://example.com/roms/gen/sonic.zip",
-      "romSize": "1 MB",
-      "format": "zip"
-    },
-    {
-      "id": "6",
-      "title": "Final Quest VII",
-      "platform": "PlayStation",
+      "id": "1",
+      "title": "Persona 3 Portable",
+      "platform": "PSP",
       "genre": "RPG",
-      "releaseYear": 1997,
+      "releaseYear": 2009,
       "coverId": "ff-box",
-      "romUrl": "https://example.com/roms/psx/ff7.chd",
-      "romSize": "450 MB",
-      "format": "chd"
+      "romUrl": "https://example.com/p3p.iso",
+      "romSize": "1.1GB",
+      "format": "iso"
+    },
+    {
+      "id": "2",
+      "title": "Super Mario World",
+      "platform": "SNES",
+      "genre": "Platformer",
+      "releaseYear": 1990,
+      "coverId": "mario-box",
+      "romUrl": "https://example.com/smw.zip",
+      "romSize": "512KB",
+      "format": "zip"
+    },
+    {
+      "id": "3",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "platform": "N64",
+      "genre": "Adventure",
+      "releaseYear": 1998,
+      "coverId": "zelda-box",
+      "romUrl": "https://example.com/oot.z64",
+      "romSize": "32MB",
+      "format": "bin"
     }
   ]
 }
